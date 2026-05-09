@@ -1,0 +1,64 @@
+======================================================================
+DATA AUDIT REPORT — finetune_instructions.jsonl
+======================================================================
+Total rows:          300
+Clean rows (kept):   261
+Dropped rows:        39
+Drop rate:           13.0%
+
+FINDINGS:
+Row  47: FIXED conviction '0.8 (high)' → 0.8 [extracted_float_from_annotated_string]
+Row  48: unresolvable_conviction='high'
+Row  49: unresolvable_conviction='moderate'
+Row  50: unresolvable_conviction='low'
+Row  51: unresolvable_conviction='high confidence'
+Row  52: unresolvable_conviction='moderate confidence'
+Row  53: unresolvable_conviction='strong'
+Row  54: unresolvable_conviction='weak'
+Row  55: FIXED conviction '0.8 (high)' → 0.8 [extracted_float_from_annotated_string]
+Row  56: unresolvable_conviction='high'
+Row  57: unresolvable_conviction='moderate'
+Row  58: unresolvable_conviction='low'
+Row  59: unresolvable_conviction='high confidence'
+Row  60: unresolvable_conviction='moderate confidence'
+Row  61: unresolvable_conviction='strong'
+Row  62: unresolvable_conviction='weak'
+Row  63: FIXED conviction '0.8 (high)' → 0.8 [extracted_float_from_annotated_string]
+Row  64: unresolvable_conviction='high'
+Row  65: unresolvable_conviction='moderate'
+Row  66: unresolvable_conviction='low'
+Row  67: unresolvable_conviction='high confidence'
+Row  68: unresolvable_conviction='moderate confidence'
+Row  69: unresolvable_conviction='strong'
+Row  70: unresolvable_conviction='weak'
+Row  71: FIXED conviction '0.8 (high)' → 0.8 [extracted_float_from_annotated_string]
+Row  72: unresolvable_conviction='high'
+Row  73: unresolvable_conviction='moderate'
+Row  74: unresolvable_conviction='low'
+Row  75: unresolvable_conviction='high confidence'
+Row  76: unresolvable_conviction='moderate confidence'
+Row  77: unresolvable_conviction='strong'
+Row  78: unresolvable_conviction='weak'
+Row  79: FIXED conviction '0.8 (high)' → 0.8 [extracted_float_from_annotated_string]
+Row  80: unresolvable_conviction='high'
+Row  81: unresolvable_conviction='moderate'
+Row  82: unresolvable_conviction='low'
+Row  83: unresolvable_conviction='high confidence'
+Row  84: unresolvable_conviction='moderate confidence'
+Row  85: unresolvable_conviction='strong'
+Row  86: unresolvable_conviction='weak'
+Row  87: FIXED conviction '0.8 (high)' → 0.8 [extracted_float_from_annotated_string]
+Row  88: unresolvable_conviction='high'
+Row  89: unresolvable_conviction='moderate'
+Row  90: unresolvable_conviction='low'
+Row  91: unresolvable_conviction='high confidence'
+
+DECISION RATIONALE:
+  - Rows with conviction as a plain float: KEPT as-is.
+  - Rows with conviction like '0.8 (high)': FIXED — extracted leading float.
+  - Rows with vague strings ('high','moderate','low', etc.): DROPPED.
+    Reason: mapping these to floats would inject editorial assumptions
+    into training labels, not recover data signal.
+  - All valid direction and horizon values confirmed present.
+
+Clean file written to: data/finetune_instructions_clean.jsonl

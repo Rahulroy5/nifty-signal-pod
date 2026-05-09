@@ -1,0 +1,18 @@
+# Core ML
+transformers==4.40.0
+peft==0.10.0
+trl==0.8.6
+bitsandbytes==0.43.1
+accelerate>=0.27.0
+
+# Data
+datasets>=2.18.0
+pandas>=2.0.0
+pyarrow>=14.0.0
+numpy>=1.26.0
+
+# Experiment tracking
+mlflow==2.13.0
+
+# Utilities
+torch>=2.1.0
